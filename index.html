@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScreenVault — Movie, K-Drama &amp; Anime Watch Guide</title>
+  <meta name="description" content="Curated movie, K-drama, and anime watch guides, episode orders, spoiler-free reviews, and where to stream legally." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <!-- =========================================================
+       HEADER & NAVIGATION
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" id="brandLogo" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-rose-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+          <i data-lucide="clapperboard" class="w-5 h-5 text-white"></i>
+        </span>
+        <div class="leading-tight">
+          <span class="font-bold text-lg tracking-tight text-white block">ScreenVault</span>
+          <span class="text-[11px] text-slate-400 hidden sm:block">Movies · K-Dramas · Anime</span>
+        </div>
+      </a>
+
+      <!-- Category Tabs (Desktop) -->
+      <nav aria-label="Primary categories" class="hidden md:flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+        <button type="button" data-category="all" class="cat-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition bg-indigo-600 text-white">All</button>
+        <button type="button" data-category="movie" class="cat-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-slate-300 hover:text-white">Movies</button>
+        <button type="button" data-category="kdrama" class="cat-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-slate-300 hover:text-white">K-Dramas</button>
+        <button type="button" data-category="anime" class="cat-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-slate-300 hover:text-white">Anime</button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="watchlistBtn" class="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-sm font-medium text-slate-200 transition">
+          <i data-lucide="bookmark" class="w-4 h-4 text-rose-400"></i>
+          <span class="hidden sm:inline">Watchlist</span>
+          <span id="watchlistCount" class="px-1.5 py-0.5 text-xs rounded-md bg-slate-800 text-slate-200 font-semibold">0</span>
+        </button>
+        <button type="button" id="adToggleBtn" title="Toggle AdSense slot preview" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-300 transition">
+          <i data-lucide="layout-template" class="w-4 h-4 text-emerald-400"></i>
+          <span class="hidden sm:inline">Ad Slots: On</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Category Bar -->
+    <div class="md:hidden border-t border-slate-800/70 px-4 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <button type="button" data-category="all" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition bg-indigo-600 text-white">All</button>
+      <button type="button" data-category="movie" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-300 bg-slate-900">Movies</button>
+      <button type="button" data-category="kdrama" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-300 bg-slate-900">K-Dramas</button>
+      <button type="button" data-category="anime" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-300 bg-slate-900">Anime</button>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- =========================================================
+         HERO SECTION & SEARCH
+         ========================================================= -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/60 border border-slate-800 p-6 sm:p-8">
+      <div class="max-w-2xl space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Spoiler-Free Watch Guides &amp; Legal Streaming Directory</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Find Your Next Great Movie, K-Drama, or Anime
+        </h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Browse curated watch orders, episode guides, and legal streaming platforms. Save favorites to your personal watchlist.
+        </p>
+
+        <!-- Search & Filter Controls -->
+        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="searchInput" type="search" placeholder="Search titles, genres, or cast..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+          </div>
+          <select id="platformFilter" aria-label="Filter by streaming platform" class="px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Platforms</option>
+            <option value="Netflix">Netflix</option>
+            <option value="Viki">Viki</option>
+            <option value="Crunchyroll">Crunchyroll</option>
+            <option value="Disney+">Disney+</option>
+            <option value="Prime Video">Prime Video</option>
+          </select>
+          <select id="sortSelect" aria-label="Sort titles" class="px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="featured">Featured</option>
+            <option value="newest">Newest First</option>
+            <option value="title">Title (A-Z)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         AD SLOT 1: TOP LEADERBOARD (Replace with AdSense <ins> code)
+         ========================================================= -->
+    <div class="ad-slot rounded-xl border border-dashed border-slate-700 bg-slate-900/50 p-4 text-center">
+      <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Advertisement · Top Leaderboard (728×90 / Responsive)</p>
+      <p class="text-xs text-slate-400 mt-1">Paste your Google AdSense display unit code inside this container before deploying.</p>
+    </div>
+
+    <!-- =========================================================
+         QUICK GENRE PILLS & RESULT COUNT
+         ========================================================= -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="genrePills" class="flex flex-wrap items-center gap-2">
+          <!-- Populated dynamically -->
+        </div>
+        <p id="resultCount" class="text-xs sm:text-sm text-slate-400 font-medium"></p>
+      </div>
+
+      <!-- =========================================================
+           LIBRARY GRID
+           ========================================================= -->
+      <div id="libraryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Cards rendered dynamically -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden rounded-2xl border border-slate-800 bg-slate-900/60 p-10 text-center space-y-3">
+        <i data-lucide="film" class="w-10 h-10 text-slate-500 mx-auto"></i>
+        <h2 class="text-lg font-semibold text-white">No matching titles found</h2>
+        <p class="text-sm text-slate-400 max-w-md mx-auto">Try clearing your search or switching category and platform filters.</p>
+        <button type="button" id="resetFiltersBtn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-medium text-white transition">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         AD SLOT 2: IN-FEED / MULTIPLEX AD
+         ========================================================= -->
+    <div class="ad-slot rounded-xl border border-dashed border-slate-700 bg-slate-900/50 p-5 text-center">
+      <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Advertisement · In-Feed / Multiplex Unit</p>
+      <p class="text-xs text-slate-400 mt-1">High-performing placement below the main library grid.</p>
+    </div>
+
+    <!-- =========================================================
+         EVERGREEN WATCH ORDER GUIDES (Great for SEO)
+         ========================================================= -->
+    <section id="guides" class="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 space-y-4">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-white">Popular Watch Order &amp; Beginner Guides</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Evergreen guides help your site rank in search engines year-round.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="guideCards">
+        <!-- Populated from LIBRARY_DATA -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER (Required Legal & Info Pages for AdSense Approval)
+       ========================================================= -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-sm font-semibold text-white">ScreenVault Watch Guide</p>
+        <p class="text-xs text-slate-400">Informational catalog only. We do not host or stream copyrighted video files.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-300">
+        <button type="button" data-legal="about" class="legal-btn hover:text-white transition">About</button>
+        <button type="button" data-legal="privacy" class="legal-btn hover:text-white transition">Privacy Policy</button>
+        <button type="button" data-legal="disclaimer" class="legal-btn hover:text-white transition">DMCA &amp; Disclaimer</button>
+        <button type="button" data-legal="contact" class="legal-btn hover:text-white transition">Contact</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       TITLE DETAIL MODAL
+       ========================================================= -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden my-auto">
+      <button type="button" id="closeDetailModal" aria-label="Close details" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-950/80 hover:bg-slate-800 text-slate-200 flex items-center justify-center border border-slate-700 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="modalContent" class="p-6 space-y-5 max-h-[85vh] overflow-y-auto">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       WATCHLIST & LEGAL INFO MODAL
+       ========================================================= -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="relative w-full max-w-xl rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+        <h2 id="infoModalTitle" class="text-lg font-bold text-white">Information</h2>
+        <button type="button" id="closeInfoModal" aria-label="Close modal" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="infoModalBody" class="p-6 text-sm text-slate-300 space-y-4 max-h-[75vh] overflow-y-auto">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+       ========================================================= -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white shadow-xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">Saved</span>
+  </div>
+
+  <!-- =========================================================
+       DATA & APPLICATION LOGIC
+       Edit LIBRARY_DATA below to add your own Movies, K-Dramas, and Anime!
+       ========================================================= -->
+  <script>
+    const LIBRARY_DATA = [
+      {
+        id: "parasite-2019",
+        title: "Parasite",
+        category: "movie",
+        year: 2019,
+        format: "Film · 2h 12m",
+        genres: ["Thriller", "Dark Comedy", "Drama"],
+        platforms: ["Netflix", "Prime Video"],
+        accent: "from-emerald-600 to-slate-900",
+        synopsis: "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
+        watchGuide: "Watch the original Korean audio with subtitles for the best comedic timing and nuance. Avoid reading plot summaries beforehand.",
+        similarIds: ["memories-of-murder-2003", "squid-game-2021"]
+      },
+      {
+        id: "spirited-away-2001",
+        title: "Spirited Away",
+        category: "anime",
+        year: 2001,
+        format: "Anime Film · 2h 5m",
+        genres: ["Fantasy", "Adventure", "Family"],
+        platforms: ["Netflix"],
+        accent: "from-rose-600 to-indigo-900",
+        synopsis: "During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits.",
+        watchGuide: "Standalone Studio Ghibli classic—no prior anime knowledge needed. Great entry point for first-time anime viewers.",
+        similarIds: ["your-name-2016", "frieren-2023"]
+      },
+      {
+        id: "crash-landing-2019",
+        title: "Crash Landing on You",
+        category: "kdrama",
+        year: 2019,
+        format: "16 Episodes · ~75m each",
+        genres: ["Romance", "Comedy", "Drama"],
+        platforms: ["Netflix"],
+        accent: "from-sky-600 to-indigo-950",
+        synopsis: "A paragliding mishap drops a South Korean heiress into North Korea, where an army captain decides to help her hide and return home.",
+        watchGuide: "Complete 1-season story with no cliffhanger. Don't skip the epilogues at the end of each episode—they add key emotional context.",
+        similarIds: ["queen-of-tears-2024", "goblin-2016"]
+      },
+      {
+        id: "frieren-2023",
+        title: "Frieren: Beyond Journey's End",
+        category: "anime",
+        year: 2023,
+        format: "28 Episodes · 24m each",
+        genres: ["Fantasy", "Adventure", "Slice of Life"],
+        platforms: ["Crunchyroll", "Netflix"],
+        accent: "from-teal-600 to-slate-900",
+        synopsis: "After a 10-year quest to defeat the Demon King, an elven mage outlives her human companions and sets out to understand mortality and friendship.",
+        watchGuide: "Start with Episode 1 through 4 together—they originally aired as a 2-hour premiere and set the tone for the entire series.",
+        similarIds: ["spirited-away-2001", "attack-on-titan-2013"]
+      },
+      {
+        id: "queen-of-tears-2024",
+        title: "Queen of Tears",
+        category: "kdrama",
+        year: 2024,
+        format: "16 Episodes · ~80m each",
+        genres: ["Romance", "Drama", "Melodrama"],
+        platforms: ["Netflix"],
+        accent: "from-pink-600 to-purple-950",
+        synopsis: "A third-generation chaebol heiress and her legal-director husband navigate a three-year marriage crisis until an unexpected diagnosis changes everything.",
+        watchGuide: "Written by Park Ji-eun (Crash Landing on You). Includes two bonus special episodes if you want behind-the-scenes commentary.",
+        similarIds: ["crash-landing-2019", "goblin-2016"]
+      },
+      {
+        id: "interstellar-2014",
+        title: "Interstellar",
+        category: "movie",
+        year: 2014,
+        format: "Film · 2h 49m",
+        genres: ["Sci-Fi", "Drama", "Adventure"],
+        platforms: ["Prime Video", "Netflix"],
+        accent: "from-amber-600 to-slate-950",
+        synopsis: "A team of explorers travels through a wormhole in space in an attempt to ensure humanity's survival as Earth faces ecological collapse.",
+        watchGuide: "Best experienced with good headphones or speakers for Hans Zimmer's score. No sequels required.",
+        similarIds: ["your-name-2016", "parasite-2019"]
+      },
+      {
+        id: "attack-on-titan-2013",
+        title: "Attack on Titan",
+        category: "anime",
+        year: 2013,
+        format: "4 Seasons · 89 Episodes + Specials",
+        genres: ["Action", "Dark Fantasy", "Mystery"],
+        platforms: ["Crunchyroll", "Disney+"],
+        accent: "from-red-700 to-stone-950",
+        synopsis: "Humanity lives inside cities surrounded by enormous walls to protect themselves from gigantic man-eating humanoids known as Titans.",
+        watchGuide: "Watch Seasons 1 to 3, then optional OVAs (especially 'No Regrets'), followed by Season 4 Parts 1–3 and the two final feature-length specials.",
+        similarIds: ["frieren-2023", "squid-game-2021"]
+      },
+      {
+        id: "goblin-2016",
+        title: "Guardian: The Lonely and Great God (Goblin)",
+        category: "kdrama",
+        year: 2016,
+        format: "16 Episodes · ~75m each",
+        genres: ["Fantasy", "Romance", "Comedy"],
+        platforms: ["Viki", "Netflix"],
+        accent: "from-violet-600 to-slate-950",
+        synopsis: "An immortal goblin seeks his human bride to end his centuries-long life, crossing paths with an amnesiac grim reaper and a cheerful student.",
+        watchGuide: "A cornerstone modern K-drama. Episodes 1 and 2 are movie-length (~90 minutes) to establish the lore.",
+        similarIds: ["crash-landing-2019", "queen-of-tears-2024"]
+      },
+      {
+        id: "your-name-2016",
+        title: "Your Name (Kimi no Na wa)",
+        category: "anime",
+        year: 2016,
+        format: "Anime Film · 1h 46m",
+        genres: ["Romance", "Sci-Fi", "Drama"],
+        platforms: ["Crunchyroll"],
+        accent: "from-blue-600 to-rose-900",
+        synopsis: "Two teenagers share a profound, magical connection upon discovering they are swapping bodies across distance and time.",
+        watchGuide: "Standalone film by Makoto Shinkai. If you love it, follow up with 'Weathering With You' and 'Suzume'.",
+        similarIds: ["spirited-away-2001", "interstellar-2014"]
+      },
+      {
+        id: "squid-game-2021",
+        title: "Squid Game",
+        category: "kdrama",
+        year: 2021,
+        format: "Series · 9 Episodes (S1)",
+        genres: ["Thriller", "Survival", "Drama"],
+        platforms: ["Netflix"],
+        accent: "from-fuchsia-600 to-slate-950",
+        synopsis: "Hundreds of cash-strapped players accept a strange invitation to compete in children's games for a tempting prize—with deadly stakes.",
+        watchGuide: "Watch in Korean with English subtitles for the intended tone. Season 1 works as a tight 9-episode binge before continuing to Season 2.",
+        similarIds: ["parasite-2019", "attack-on-titan-2013"]
+      },
+      {
+        id: "memories-of-murder-2003",
+        title: "Memories of Murder",
+        category: "movie",
+        year: 2003,
+        format: "Film · 2h 11m",
+        genres: ["Crime", "Thriller", "Mystery"],
+        platforms: ["Prime Video"],
+        accent: "from-stone-600 to-slate-950",
+        synopsis: "In 1986 rural South Korea, two local detectives and a big-city investigator struggle to catch a serial killer using limited forensic tools.",
+        watchGuide: "Directed by Bong Joon-ho (Parasite). Essential viewing if you enjoy slow-burn detective thrillers like 'Zodiac'.",
+        similarIds: ["parasite-2019", "interstellar-2014"]
+      },
+      {
+        id: "train-to-busan-2016",
+        title: "Train to Busan",
+        category: "movie",
+        year: 2016,
+        format: "Film · 1h 58m",
+        genres: ["Action", "Horror", "Thriller"],
+        platforms: ["Netflix", "Prime Video"],
+        accent: "from-red-800 to-slate-950",
+        synopsis: "While a zombie virus breaks out in South Korea, passengers aboard a high-speed train from Seoul to Busan fight to survive the journey.",
+        watchGuide: "Standalone survival thriller. Watch the original 2016 film first; 'Peninsula' (2020) is a separate sequel set four years later.",
+        similarIds: ["squid-game-2021", "parasite-2019"]
+      },
+      {
+        id: "inception-2010",
+        title: "Inception",
+        category: "movie",
+        year: 2010,
+        format: "Film · 2h 28m",
+        genres: ["Sci-Fi", "Action", "Thriller"],
+        platforms: ["Netflix", "Prime Video"],
+        accent: "from-slate-600 to-indigo-950",
+        synopsis: "A skilled thief who steals corporate secrets through dream-sharing technology is offered a chance to have his criminal history erased by planting an idea instead.",
+        watchGuide: "Pay close attention to the rules of each dream layer in the first 40 minutes—everything in the final act builds on them.",
+        similarIds: ["interstellar-2014", "everything-everywhere-2022"]
+      },
+      {
+        id: "everything-everywhere-2022",
+        title: "Everything Everywhere All at Once",
+        category: "movie",
+        year: 2022,
+        format: "Film · 2h 19m",
+        genres: ["Sci-Fi", "Comedy", "Action"],
+        platforms: ["Prime Video", "Netflix"],
+        accent: "from-purple-600 to-slate-950",
+        synopsis: "An exhausted Chinese-American laundromat owner must connect with parallel-universe versions of herself to stop a multiversal threat while filing her taxes.",
+        watchGuide: "Standalone film divided into three chapters. Go in blind without watching breakdown videos beforehand.",
+        similarIds: ["interstellar-2014", "your-name-2016"]
+      },
+      {
+        id: "the-glory-2022",
+        title: "The Glory",
+        category: "kdrama",
+        year: 2022,
+        format: "16 Episodes (2 Parts) · ~50m each",
+        genres: ["Thriller", "Drama", "Mystery"],
+        platforms: ["Netflix"],
+        accent: "from-zinc-700 to-slate-950",
+        synopsis: "Years after surviving brutal high school bullying, a woman spends nearly two decades executing an intricate plan to bring down every perpetrator.",
+        watchGuide: "Parts 1 and 2 form one complete 16-episode story. Expect dark themes—Episodes 1 and 2 set up the backstory before the payoff begins.",
+        similarIds: ["squid-game-2021", "parasite-2019"]
+      },
+      {
+        id: "reply-1988-2015",
+        title: "Reply 1988",
+        category: "kdrama",
+        year: 2015,
+        format: "20 Episodes · ~90m each",
+        genres: ["Slice of Life", "Comedy", "Romance"],
+        platforms: ["Netflix", "Viki"],
+        accent: "from-orange-600 to-stone-950",
+        synopsis: "Five childhood friends and their families living on the same Seoul alley in 1988 navigate first loves, school exams, and everyday growing pains.",
+        watchGuide: "Standalone entry in the 'Reply' anthology—no need to watch Reply 1997 or 1994 first. Episodes run long (around 90 minutes), so pace it like short films.",
+        similarIds: ["crash-landing-2019", "goblin-2016"]
+      },
+      {
+        id: "business-proposal-2022",
+        title: "Business Proposal",
+        category: "kdrama",
+        year: 2022,
+        format: "12 Episodes · ~60m each",
+        genres: ["Romance", "Comedy"],
+        platforms: ["Netflix"],
+        accent: "from-rose-500 to-slate-900",
+        synopsis: "An office worker agrees to go on a blind date in place of her wealthy friend to scare off the suitor—only to discover he is her company's CEO.",
+        watchGuide: "Fast-paced 12-episode rom-com with zero filler. Great pick if you want something lighthearted after heavier thrillers.",
+        similarIds: ["crash-landing-2019", "queen-of-tears-2024"]
+      },
+      {
+        id: "alchemy-of-souls-2022",
+        title: "Alchemy of Souls",
+        category: "kdrama",
+        year: 2022,
+        format: "30 Episodes (2 Parts) · ~75m each",
+        genres: ["Fantasy", "Romance", "Action"],
+        platforms: ["Netflix"],
+        accent: "from-cyan-700 to-slate-950",
+        synopsis: "In a fictional country of mages, an elite assassin's soul becomes trapped inside a weak servant's body, forcing an alliance with a troubled nobleman.",
+        watchGuide: "Watch Part 1 (Episodes 1–20) followed directly by Part 2: Light and Shadow (Episodes 21–30) for the full conclusion.",
+        similarIds: ["goblin-2016", "frieren-2023"]
+      },
+      {
+        id: "demon-slayer-2019",
+        title: "Demon Slayer: Kimetsu no Yaiba",
+        category: "anime",
+        year: 2019,
+        format: "4 Seasons · 63 Episodes",
+        genres: ["Action", "Dark Fantasy", "Adventure"],
+        platforms: ["Crunchyroll", "Netflix"],
+        accent: "from-emerald-700 to-slate-950",
+        synopsis: "After demons slaughter his family and curse his younger sister, a kindhearted boy joins the Demon Slayer Corps to find a cure and avenge them.",
+        watchGuide: "Watch Season 1, then either the 'Mugen Train' movie or the 7-episode Mugen Train TV arc (they cover the same story), followed by Entertainment District, Swordsmith Village, and Hashira Training arcs.",
+        similarIds: ["attack-on-titan-2013", "jujutsu-kaisen-2020"]
+      },
+      {
+        id: "fullmetal-alchemist-2009",
+        title: "Fullmetal Alchemist: Brotherhood",
+        category: "anime",
+        year: 2009,
+        format: "64 Episodes · 24m each",
+        genres: ["Action", "Adventure", "Dark Fantasy"],
+        platforms: ["Crunchyroll", "Netflix"],
+        accent: "from-amber-700 to-stone-950",
+        synopsis: "Two young brothers use forbidden alchemy to revive their mother, paying a devastating physical price, and set out to find the Philosopher's Stone.",
+        watchGuide: "Watch 'Brotherhood' (2009) rather than the 2003 series if you want the complete, manga-faithful adaptation in 64 episodes.",
+        similarIds: ["frieren-2023", "attack-on-titan-2013"]
+      },
+      {
+        id: "jujutsu-kaisen-2020",
+        title: "Jujutsu Kaisen",
+        category: "anime",
+        year: 2020,
+        format: "2 Seasons + Film · 47 Episodes",
+        genres: ["Action", "Dark Fantasy", "Supernatural"],
+        platforms: ["Crunchyroll", "Netflix"],
+        accent: "from-indigo-700 to-slate-950",
+        synopsis: "A high school student swallows a cursed talisman to save his friends and becomes the host of a powerful curse, entering a secret school of sorcerers.",
+        watchGuide: "Watch Season 1 (24 episodes), then the prequel movie 'Jujutsu Kaisen 0', and then Season 2 (23 episodes).",
+        similarIds: ["demon-slayer-2019", "attack-on-titan-2013"]
+      }
+    ];
+
+    // App State
+    const state = {
+      category: "all",
+      genre: "all",
+      platform: "all",
+      sort: "featured",
+      search: "",
+      showAds: true,
+      watchlist: []
+    };
+
+    // Safe localStorage load
+    try {
+      const saved = localStorage.getItem("screenvault_watchlist");
+      if (saved) state.watchlist = JSON.parse(saved);
+    } catch (e) {
+      state.watchlist = [];
+    }
+
+    function saveWatchlist() {
+      try {
+        localStorage.setItem("screenvault_watchlist", JSON.stringify(state.watchlist));
+      } catch (e) { /* Ignore storage restrictions */ }
+      updateWatchlistCount();
+    }
+
+    function updateWatchlistCount() {
+      document.getElementById("watchlistCount").textContent = String(state.watchlist.length);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 2400);
+    }
+
+    function categoryBadge(cat) {
+      if (cat === "movie") return { label: "Movie", cls: "bg-amber-500/15 text-amber-300 border-amber-500/30" };
+      if (cat === "kdrama") return { label: "K-Drama", cls: "bg-pink-500/15 text-pink-300 border-pink-500/30" };
+      return { label: "Anime", cls: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30" };
+    }
+
+    function renderGenrePills() {
+      const container = document.getElementById("genrePills");
+      const genreSet = new Set();
+      LIBRARY_DATA.forEach(item => {
+        if (state.category === "all" || item.category === state.category) {
+          item.genres.forEach(g => genreSet.add(g));
+        }
+      });
+      const genres = ["all", ...Array.from(genreSet).sort()];
+      if (!genres.includes(state.genre)) state.genre = "all";
+
+      container.innerHTML = genres.map(g => {
+        const active = state.genre === g;
+        return `<button type="button" data-genre="${g}" class="genre-pill px-3 py-1 rounded-full text-xs font-medium border transition ${
+          active
+            ? "bg-white text-slate-950 border-white"
+            : "bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600"
+        }">${g === "all" ? "All Genres" : g}</button>`;
+      }).join("");
+    }
+
+    function getFilteredItems() {
+      const q = state.search.trim().toLowerCase();
+      let items = LIBRARY_DATA.filter(item => {
+        if (state.category !== "all" && item.category !== state.category) return false;
+        if (state.genre !== "all" && !item.genres.includes(state.genre)) return false;
+        if (state.platform !== "all" && !item.platforms.includes(state.platform)) return false;
+        if (q) {
+          const hay = `${item.title} ${item.synopsis} ${item.genres.join(" ")} ${item.platforms.join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === "newest") {
+        items = [...items].sort((a, b) => b.year - a.year);
+      } else if (state.sort === "title") {
+        items = [...items].sort((a, b) => a.title.localeCompare(b.title));
+      }
+      return items;
+    }
+
+    function renderLibrary() {
+      const grid = document.getElementById("libraryGrid");
+      const empty = document.getElementById("emptyState");
+      const countEl = document.getElementById("resultCount");
+      const items = getFilteredItems();
+
+      countEl.textContent = `Showing ${items.length} ${items.length === 1 ? "title" : "titles"}`;
+
+      if (items.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = items.map(item => {
+        const badge = categoryBadge(item.category);
+        const saved = state.watchlist.includes(item.id);
+        return `
+          <article class="group rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-600/80 overflow-hidden flex flex-col transition shadow-sm hover:shadow-lg hover:shadow-indigo-950/30">
+            <!-- Poster Header (CSS Gradient + Clean SVG Icon) -->
+            <div class="relative h-36 bg-gradient-to-br ${item.accent} p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badge.cls} backdrop-blur-sm">${badge.label}</span>
+                <button type="button" data-save="${item.id}" aria-label="${saved ? "Remove from watchlist" : "Add to watchlist"}" class="save-card-btn w-8 h-8 rounded-full bg-slate-950/60 hover:bg-slate-950 text-white flex items-center justify-center border border-white/10 transition">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${saved ? "fill-rose-400 text-rose-400" : "text-slate-200"}"></i>
+                </button>
+              </div>
+              <div>
+                <p class="text-xs font-medium text-white/80">${item.year} · ${item.format}</p>
+                <h3 class="text-lg font-bold text-white leading-snug line-clamp-2">${item.title}</h3>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">${item.synopsis}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${item.genres.map(g => `<span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 text-[11px] font-medium">${g}</span>`).join("")}
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1">
+                  ${item.platforms.map(p => `<span class="text-[11px] font-medium text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md">${p}</span>`).join("")}
+                </div>
+                <button type="button" data-open="${item.id}" class="open-detail-btn shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition">
+                  <span>Watch Guide</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderGuides() {
+      const container = document.getElementById("guideCards");
+      const featured = ["attack-on-titan-2013", "crash-landing-2019", "parasite-2019"];
+      container.innerHTML = featured.map(id => {
+        const item = LIBRARY_DATA.find(x => x.id === id);
+        if (!item) return "";
+        return `
+          <button type="button" data-open="${item.id}" class="open-detail-btn text-left rounded-xl bg-slate-950/70 hover:bg-slate-800/70 border border-slate-800 p-4 space-y-2 transition">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-400">${categoryBadge(item.category).label} Guide</span>
+            <h3 class="text-sm font-bold text-white">${item.title} (${item.year})</h3>
+            <p class="text-xs text-slate-400 line-clamp-2">${item.watchGuide}</p>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function openDetailModal(id) {
+      const item = LIBRARY_DATA.find(x => x.id === id);
+      if (!item) return;
+
+      const badge = categoryBadge(item.category);
+      const saved = state.watchlist.includes(item.id);
+      const similar = (item.similarIds || [])
+        .map(sid => LIBRARY_DATA.find(x => x.id === sid))
+        .filter(Boolean);
+
+      document.getElementById("modalContent").innerHTML = `
+        <div class="rounded-xl bg-gradient-to-br ${item.accent} p-5 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badge.cls}">${badge.label}</span>
+            <span class="text-xs text-white/80 font-medium">${item.year} · ${item.format}</span>
+          </div>
+          <h2 id="modalTitle" class="text-2xl font-extrabold text-white">${item.title}</h2>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${item.genres.map(g => `<span class="px-2 py-0.5 rounded-md bg-slate-950/50 text-white/90 text-xs">${g}</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Spoiler-Free Synopsis</h3>
+            <p class="text-sm text-slate-200 leading-relaxed">${item.synopsis}</p>
+          </div>
+
+          <div class="rounded-xl bg-indigo-500/10 border border-indigo-500/20 p-4">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">Watch Order &amp; Viewing Tips</h3>
+            <p class="text-sm text-slate-200 leading-relaxed">${item.watchGuide}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Where to Watch Legally</p>
+              <div class="flex flex-wrap gap-2">
+                ${item.platforms.map(p => `<span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">${p}</span>`).join("")}
+              </div>
+            </div>
+            <button type="button" data-save="${item.id}" class="save-modal-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-sm font-semibold transition ${
+              saved ? "bg-rose-500/20 border-rose-500/40 text-rose-200" : "bg-slate-800 hover:bg-slate-700 border-slate-700 text-white"
+            }">
+              <i data-lucide="bookmark" class="w-4 h-4 ${saved ? "fill-rose-400 text-rose-400" : ""}"></i>
+              <span>${saved ? "Saved in Watchlist" : "Add to Watchlist"}</span>
+            </button>
+          </div>
+
+          ${similar.length ? `
+            <div class="pt-3 border-t border-slate-800">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">If You Liked This, Try Next</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${similar.map(sim => `
+                  <button type="button" data-open="${sim.id}" class="open-detail-btn text-left p-3 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-800 transition">
+                    <p class="text-xs text-indigo-400 font-semibold">${categoryBadge(sim.category).label} · ${sim.year}</p>
+                    <p class="text-sm font-bold text-white mt-0.5">${sim.title}</p>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+
+      document.getElementById("detailModal").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleSave(id) {
+      const idx = state.watchlist.indexOf(id);
+      if (idx === -1) {
+        state.watchlist.push(id);
+        showToast("Added to your watchlist");
+      } else {
+        state.watchlist.splice(idx, 1);
+        showToast("Removed from watchlist");
+      }
+      saveWatchlist();
+      renderLibrary();
+    }
+
+    function openWatchlistModal() {
+      document.getElementById("infoModalTitle").textContent = "Your Saved Watchlist";
+      const body = document.getElementById("infoModalBody");
+      const savedItems = state.watchlist
+        .map(id => LIBRARY_DATA.find(x => x.id === id))
+        .filter(Boolean);
+
+      if (savedItems.length === 0) {
+        body.innerHTML = `<p class="text-slate-400">Your watchlist is empty. Click the bookmark icon on any movie, K-drama, or anime card to save it here.</p>`;
+      } else {
+        body.innerHTML = `
+          <div class="space-y-2.5">
+            ${savedItems.map(item => `
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+                <button type="button" data-open="${item.id}" class="open-detail-btn text-left flex-1">
+                  <p class="text-sm font-bold text-white hover:text-indigo-300 transition">${item.title}</p>
+                  <p class="text-xs text-slate-400">${categoryBadge(item.category).label} · ${item.year} · ${item.platforms.join(", ")}</p>
+                </button>
+                <button type="button" data-remove-wl="${item.id}" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-xs text-slate-300 hover:text-rose-300 transition">Remove</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+      document.getElementById("infoModal").classList.remove("hidden");
+    }
+
+    const LEGAL_PAGES = {
+      about: {
+        title: "About ScreenVault",
+        html: `<p>ScreenVault is an independent editorial watch guide for movies, Korean dramas, and anime. Our goal is to help viewers discover great titles, follow complex watch orders, and find official legal streaming platforms.</p><p>Edit this section with your site's story and mission before submitting to Google AdSense.</p>`
+      },
+      privacy: {
+        title: "Privacy Policy",
+        html: `<p>This website uses browser local storage solely to remember your saved watchlist. We do not collect personal information directly.</p><p><strong>Third-Party Advertising:</strong> When Google AdSense or other ad networks are enabled, third-party vendors may use cookies to serve ads based on your prior visits to this or other websites. You may opt out of personalized advertising by visiting Google Ads Settings.</p>`
+      },
+      disclaimer: {
+        title: "DMCA & Legal Disclaimer",
+        html: `<p>ScreenVault does <strong>not</strong> host, upload, stream, or link to pirated or copyrighted video files. All synopses and watch guides are provided strictly for informational and review purposes.</p><p>Streaming availability varies by region. Please support creators by watching on official licensed platforms.</p>`
+      },
+      contact: {
+        title: "Contact Us",
+        html: `<p>Have a correction, watch-order suggestion, or business inquiry? Reach out by email at <strong>contact@yourdomain.com</strong> (replace this with your real contact email before launching).</p>`
+      }
+    };
+
+    function openLegalModal(key) {
+      const page = LEGAL_PAGES[key];
+      if (!page) return;
+      document.getElementById("infoModalTitle").textContent = page.title;
+      document.getElementById("infoModalBody").innerHTML = page.html;
+      document.getElementById("infoModal").classList.remove("hidden");
+    }
+
+    // Event Delegation & Listeners
+    document.addEventListener("click", e => {
+      const catBtn = e.target.closest(".cat-btn");
+      if (catBtn) {
+        state.category = catBtn.dataset.category;
+        document.querySelectorAll(".cat-btn").forEach(btn => {
+          const active = btn.dataset.category === state.category;
+          btn.className = btn.className
+            .replace(/bg-indigo-600 text-white|text-slate-300 hover:text-white|text-slate-300 bg-slate-900/g, "")
+            .trim();
+          btn.classList.add(...(active ? ["bg-indigo-600", "text-white"] : ["text-slate-300", "hover:text-white"]));
+        });
+        renderGenrePills();
+        renderLibrary();
+        return;
+      }
+
+      const genreBtn = e.target.closest(".genre-pill");
+      if (genreBtn) {
+        state.genre = genreBtn.dataset.genre;
+        renderGenrePills();
+        renderLibrary();
+        return;
+      }
+
+      const saveBtn = e.target.closest("[data-save]");
+      if (saveBtn) {
+        const id = saveBtn.dataset.save;
+        toggleSave(id);
+        if (!document.getElementById("detailModal").classList.contains("hidden")) {
+          openDetailModal(id);
+        }
+        return;
+      }
+
+      const openBtn = e.target.closest("[data-open]");
+      if (openBtn) {
+        document.getElementById("infoModal").classList.add("hidden");
+        openDetailModal(openBtn.dataset.open);
+        return;
+      }
+
+      const removeWl = e.target.closest("[data-remove-wl]");
+      if (removeWl) {
+        toggleSave(removeWl.dataset.removeWl);
+        openWatchlistModal();
+        return;
+      }
+
+      const legalBtn = e.target.closest(".legal-btn");
+      if (legalBtn) {
+        openLegalModal(legalBtn.dataset.legal);
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderLibrary();
+    });
+
+    document.getElementById("platformFilter").addEventListener("change", e => {
+      state.platform = e.target.value;
+      renderLibrary();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      state.sort = e.target.value;
+      renderLibrary();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      state.category = "all";
+      state.genre = "all";
+      state.platform = "all";
+      state.sort = "featured";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("platformFilter").value = "all";
+      document.getElementById("sortSelect").value = "featured";
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const active = btn.dataset.category === "all";
+        btn.classList.toggle("bg-indigo-600", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("text-slate-300", !active);
+      });
+      renderGenrePills();
+      renderLibrary();
+    });
+
+    document.getElementById("adToggleBtn").addEventListener("click", () => {
+      state.showAds = !state.showAds;
+      document.querySelectorAll(".ad-slot").forEach(el => el.classList.toggle("hidden", !state.showAds));
+      document.getElementById("adToggleBtn").querySelector("span").textContent = state.showAds ? "Ad Slots: On" : "Ad Slots: Off";
+    });
+
+    document.getElementById("watchlistBtn").addEventListener("click", openWatchlistModal);
+    document.getElementById("closeDetailModal").addEventListener("click", () => document.getElementById("detailModal").classList.add("hidden"));
+    document.getElementById("closeInfoModal").addEventListener("click", () => document.getElementById("infoModal").classList.add("hidden"));
+
+    document.getElementById("detailModal").addEventListener("click", e => {
+      if (e.target.id === "detailModal") e.target.classList.add("hidden");
+    });
+    document.getElementById("infoModal").addEventListener("click", e => {
+      if (e.target.id === "infoModal") e.target.classList.add("hidden");
+    });
+
+    // Initial Render
+    updateWatchlistCount();
+    renderGenrePills();
+    renderLibrary();
+    renderGuides();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
